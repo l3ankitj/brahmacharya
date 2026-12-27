@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Brahmacharya">
+  <meta name="theme-color" content="#f6f2e9" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#161412" media="(prefers-color-scheme: dark)">
+  <title>Brahmacharya</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="screen"></main>
+  <nav id="tabs" aria-label="Screens">
+    <button id="urge" type="button"><span class="en">Urge help</span><span lang="hi" class="hi">संयम सहायता</span></button>
+    <button type="button" data-tab="today"><span class="en">Today</span><span lang="hi" class="hi">आज</span></button>
+    <button type="button" data-tab="panchang"><span class="en">Panchang</span><span lang="hi" class="hi">पंचांग</span></button>
+    <button type="button" data-tab="streak"><span class="en">Streak</span><span lang="hi" class="hi">क्रम</span></button>
+    <button type="button" data-tab="journal"><span class="en">Journal</span><span lang="hi" class="hi">डायरी</span></button>
+    <button type="button" data-tab="meaning"><span class="en">Meaning</span><span lang="hi" class="hi">अर्थ</span></button>
+    <button type="button" data-tab="settings"><span class="en">Settings</span><span lang="hi" class="hi">सेटिंग्स</span></button>
+  </nav>
+  <dialog id="help" aria-label="Urge help"></dialog>
+  <dialog id="timer" aria-label="Meditation timer"></dialog>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
