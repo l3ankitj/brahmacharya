@@ -152,7 +152,7 @@ const fresh = () => ({
   lang: 'both',
   size: 'normal',
   theme: 'auto',
-  place: 'delhi',
+  place: 'bhilwara',
   reading: null,
   mantra: 'ॐ शान्तिः शान्तिः शान्तिः\nOm Shanti Shanti Shanti',
   reasons: 'Clear mind / साफ़ मन\nSteady energy / स्थिर ऊर्जा\nKeeping my word to myself / अपना वचन निभाना',
@@ -174,6 +174,8 @@ function load() {
 }
 
 let state = load();
+// New Delhi used to be the starting city; move anyone who never chose a city.
+if (state.place === 'delhi' && !state.placeChosen) state.place = 'bhilwara';
 let tab = 'today';
 let editing = false;
 let month = null; // first day of the month shown in the calendar
@@ -454,6 +456,7 @@ function journalScreen() {
 // ---------- Panchang ----------
 
 const PLACES = [
+  ['bhilwara', 'Bhilwara', 'भीलवाड़ा', 25.35, 74.64],
   ['delhi', 'New Delhi', 'नई दिल्ली', 28.61, 77.21], ['mumbai', 'Mumbai', 'मुंबई', 19.08, 72.88],
   ['kolkata', 'Kolkata', 'कोलकाता', 22.57, 88.36], ['chennai', 'Chennai', 'चेन्नई', 13.08, 80.27],
   ['bengaluru', 'Bengaluru', 'बेंगलुरु', 12.97, 77.59], ['hyderabad', 'Hyderabad', 'हैदराबाद', 17.39, 78.49],
@@ -482,6 +485,7 @@ function useMyLocation() {
   if (!navigator.geolocation) return failed();
   navigator.geolocation.getCurrentPosition(({ coords }) => {
     state.place = { name: 'My location', hindi: 'मेरा स्थान', lat: Math.round(coords.latitude * 100) / 100, lon: Math.round(coords.longitude * 100) / 100 };
+    state.placeChosen = true;
     save();
     render();
   }, failed, { timeout: 15000 });
@@ -522,7 +526,7 @@ function panchangScreen() {
   const data = panchang(key, lat, lon);
 
   const chooser = h('label', {}, bi('Place', 'स्थान'), h('select', {
-    onchange: (e) => { state.place = e.target.value; save(); render(); },
+    onchange: (e) => { state.place = e.target.value; state.placeChosen = true; save(); render(); },
   },
     typeof state.place === 'object' && h('option', { value: '', selected: true }, both(name, hindi)),
     PLACES.map(([id, en, hi]) => h('option', { value: id, selected: state.place === id }, both(en, hi)))));
