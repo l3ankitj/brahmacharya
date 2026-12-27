@@ -5,6 +5,7 @@ import { openTimer } from './timer.js';
 import { panchang, comingDays } from './panchang.js';
 
 const STORE = 'brahmacharya.v1';
+const VERSION = 10; // raise together with the cache name in sw.js
 const GROUPS = [['sanatan', 'Daily Sanatan practice', 'नित्य सनातन साधना'], ['morning', 'Morning', 'सुबह'], ['day', 'Day', 'दिन'], ['night', 'Night', 'रात'], ['intense', 'Intense practice', 'कठोर साधना']];
 const MOODS = [['Calm', 'शांत'], ['Strong', 'दृढ़'], ['Okay', 'ठीक'], ['Restless', 'बेचैन'], ['Low', 'उदास']];
 const DEFAULT_ITEMS = [
@@ -634,6 +635,7 @@ function settingsScreen() {
       button(bi('Save a backup', 'बैकअप सेव करें'), backUp, { className: 'primary wide' }),
       h('label', {}, bi('Restore from a backup', 'बैकअप से वापस लाएँ'),
         h('input', { type: 'file', accept: '.json,application/json', onchange: restore }))),
+    h('p', { className: 'sub' }, bi(`App version ${VERSION}`, `ऐप संस्करण ${VERSION}`)),
   ];
 }
 
